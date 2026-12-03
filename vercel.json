@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nashikwinetour.vercel.app"
+        }
+      ],
+      "destination": "https://nashikwinetours.com/:path*",
+      "permanent": true
+    }
+  ]
+}
