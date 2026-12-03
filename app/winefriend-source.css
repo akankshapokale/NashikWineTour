@@ -110,16 +110,30 @@ h1,h2,h3,h4,h5,h6 { font-family:var(--font-display); color:var(--charcoal); text
 /* Original /wine-tours page, site header, and the two shared global controls. */
 html.lenis,html.lenis body { height:auto; }
 .wf-page-main { min-height:70vh; }
+.wf-renovation-main { min-height:0; }
+.wf-renovation { display:grid; width:min(100%,90rem); min-height:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,6vw,5.5rem); margin-inline:auto; padding:clamp(2rem,4vw,3.5rem) clamp(2.5rem,6vw,5rem); }
+.wf-renovation-copy { max-width:38rem; }
+.wf-renovation-kicker { margin:0 0 1rem; color:var(--gold); font-family:var(--font-sans),Arial,sans-serif; font-size:.76rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; }
+.wf-renovation h1 { margin:0; color:var(--charcoal); font-family:var(--font-display),Georgia,serif; font-size:clamp(2.8rem,5.3vw,5.25rem); font-weight:500; letter-spacing:-.045em; line-height:1.04; }
+.wf-renovation-rule { display:block; width:3.5rem; height:1px; margin:1.7rem 0 1.35rem; background:var(--gold); }
+.wf-renovation-message { max-width:34rem; margin:0; color:var(--charcoal-light); font-family:var(--font-body),Arial,sans-serif; font-size:clamp(.96rem,1.2vw,1.08rem); line-height:1.85; }
+.wf-renovation-image { position:relative; min-width:0; aspect-ratio:1.12; overflow:hidden; border:1px solid rgb(198 154 58 / 30%); background:var(--cream); box-shadow:14px 14px 0 var(--cream-dark); }
+.wf-renovation-photo { object-fit:cover; object-position:center; }
+.wf-renovation-image-caption { position:absolute; right:1rem; bottom:1rem; z-index:1; padding:.45rem .7rem; background:rgb(36 33 29 / 82%); color:#faf7f0; font-family:var(--font-sans),Arial,sans-serif; font-size:.62rem; letter-spacing:.13em; text-transform:uppercase; }
+@media (max-width:1023px) { .wf-renovation { gap:clamp(1.75rem,4vw,3rem); padding-inline:clamp(2rem,5vw,3.5rem); } .wf-renovation h1 { font-size:clamp(2.7rem,6.5vw,4.3rem); } }
+@media (max-width:767px) { .wf-renovation { grid-template-columns:minmax(0,1fr); gap:2rem; padding:1.25rem 1.25rem 2.75rem; } .wf-renovation-copy { max-width:36rem; } .wf-renovation-kicker { margin-bottom:.75rem; font-size:.7rem; } .wf-renovation h1 { font-size:clamp(2.55rem,10.5vw,4rem); } .wf-renovation-rule { margin:1.25rem 0 1rem; } .wf-renovation-message { font-size:.96rem; line-height:1.75; } .wf-renovation-image { aspect-ratio:1.45; box-shadow:8px 8px 0 var(--cream-dark); } }
+@media (max-width:380px) { .wf-renovation { padding-inline:1rem; } .wf-renovation h1 { font-size:clamp(2.3rem,10vw,2.55rem); } }
 .lenis.lenis-smooth { scroll-behavior:auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain; }
 .lenis.lenis-stopped { overflow:hidden; }
 .wf-home-intro-active { overflow:hidden !important; }
-.wf-page-hero { padding-block:8rem 3.5rem; }
+.wf-page-hero { padding-block:3.5rem 3.5rem; }
 .wf-page-hero-grid { max-width:90rem; }
 .wf-page-hero-image { min-height:clamp(18rem,37vw,31rem); }
 .wf-page-title { margin:0; color:var(--charcoal); font-family:var(--font-playfair),Georgia,serif; font-size:clamp(2.6rem,5vw,5rem); font-weight:500; letter-spacing:-.04em; line-height:1.03; }
 .wf-page-lede { max-width:39rem; margin-top:1.25rem; color:var(--charcoal-light); font-size:1rem; line-height:1.8; }
-@media (max-width:767px) { .wf-page-hero { padding-block:7rem 2.25rem; padding-bottom:1.25rem; } .wf-page-hero-image { min-height:16rem; } .wf-page-title { font-size:clamp(2.4rem,10vw,3.4rem); } .wf-page-lede { font-size:.94rem; } }
+@media (min-width:768px) and (max-width:1023px) { .wf-page-hero { padding-top:3.75rem; } }
+@media (max-width:767px) { .wf-page-hero { padding-block:2rem 2.25rem; padding-bottom:1.25rem; } .wf-page-hero-image { min-height:16rem; } .wf-page-title { font-size:clamp(2.4rem,10vw,3.4rem); } .wf-page-lede { font-size:.94rem; } }
 .wf-page-hero .wf-collection-kicker { color:var(--gold); font-family:var(--font-inter),sans-serif; font-size:.82rem; font-weight:600; letter-spacing:.16em; line-height:1.4; text-transform:uppercase; }
 .wf-page-hero .wf-page-title { font-family:var(--font-playfair),Georgia,serif; font-size:clamp(2.6rem,5vw,5rem); font-weight:500; letter-spacing:-.04em; line-height:1.03; }
 .wf-page-hero .wf-page-lede { font-family:var(--font-inter),sans-serif; font-size:1rem; font-weight:400; line-height:1.8; }

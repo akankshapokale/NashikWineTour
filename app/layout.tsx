@@ -21,10 +21,10 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   title: "Nashik Wine Tours",
-  description: "Discover Nashik Valley through curated vineyard visits, winery experiences, and personalised wine tours.",
+  description: "We are refreshing the Nashik Wine Tours website. Stay connected—we'll be back soon.",
   openGraph: {
     title: "Nashik Wine Tours",
-    description: "Discover Nashik Valley through curated vineyard visits, winery experiences, and personalised wine tours.",
+    description: "We are refreshing the Nashik Wine Tours website. Stay connected—we'll be back soon.",
     siteName: "Nashik Wine Tours",
     type: "website",
   },

@@ -18,7 +18,6 @@ export function Header() {
       </Link>
       <nav className="wf-nashik-nav" aria-label="Main navigation">
         <Link href="/" className="wf-nashik-nav-link" aria-current="page">Home</Link>
-        <a href="#contact" className="wf-nashik-nav-link">Contact Us</a>
       </nav>
     </header>
   );
