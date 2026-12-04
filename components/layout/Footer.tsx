@@ -24,16 +24,18 @@ export function Footer() {
     if (!footer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const columns = footer.querySelectorAll<HTMLElement>(".wf-footer-main > *");
     const bottomBar = footer.querySelector<HTMLElement>(".wf-footer-bottom");
+    const socialLinks = footer.querySelectorAll<HTMLElement>(".wf-footer-social a");
     const reveal = gsap.timeline({
       scrollTrigger: {
         trigger: footer,
-        start: "top 92%",
+        start: "top 98%",
         once: true,
       },
-      defaults: { ease: "power3.out" },
+      defaults: { ease: "power2.out" },
     });
-    reveal.fromTo(columns, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .65, stagger: .1 });
-    if (bottomBar) reveal.fromTo(bottomBar, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .45 }, "-=.25");
+    reveal.fromTo(columns, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.03 });
+    if (socialLinks.length) reveal.fromTo(socialLinks, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.02 }, 0);
+    if (bottomBar) reveal.fromTo(bottomBar, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.05);
   }, { scope: footerRef });
 
   return (

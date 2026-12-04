@@ -59,7 +59,7 @@ interface SocialIconsProps {
 
 export function SocialIcons({ links, email, className = "" }: SocialIconsProps) {
   return (
-    <div className={`flex items-center gap-4 ${className}`}>
+    <div className={`wf-footer-social flex items-center gap-4 ${className}`}>
       {links.map((link) => {
         const Icon = iconMap[link.icon] || FacebookIcon;
         return (
