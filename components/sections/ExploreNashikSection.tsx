@@ -28,7 +28,7 @@ const categories = [
 
 export function ExploreNashikSection() {
   return (
-    <section className="wf-section wf-explore-nashik" aria-labelledby="explore-nashik-title">
+    <section id="wine-tourism" className="wf-section wf-explore-nashik" aria-labelledby="explore-nashik-title">
       <Container>
         <div className="wf-explore-heading">
           <span aria-hidden="true" />
@@ -38,7 +38,7 @@ export function ExploreNashikSection() {
         <RevealGroup className="wf-explore-grid-reveal" targets=".wf-explore-card" stagger={0.15} distance={24} scaleImages>
         <div className="wf-explore-grid">
           {categories.map(({ title, description, image, imageAlt, message, action, icon: Icon }) => (
-            <article className="wf-explore-card" key={title}>
+            <article id={title === "Divine & Heritage Tourism" ? "divine-heritage" : undefined} className="wf-explore-card" key={title}>
               <div className="wf-explore-image">
                 <Image src={image} alt={imageAlt} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 570px" />
               </div>

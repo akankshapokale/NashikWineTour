@@ -8,9 +8,8 @@ export const exploreLinks: FooterLink[] = [
 ];
 
 export const serviceLinks: FooterLink[] = [
-  { label: "Business Solutions", href: "/business-solutions" },
-  { label: "Wine Tours", href: "/wine-tours" },
-  { label: "Wine Journal", href: "/journal" },
+  { label: "Wine Tourism", href: "/#wine-tourism" },
+  { label: "Divine & Heritage", href: "/#divine-heritage" },
 ];
 
 export const contactInfo: ContactInfo = {
