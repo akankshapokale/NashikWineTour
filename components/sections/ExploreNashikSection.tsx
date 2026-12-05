@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, Grape, Landmark } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { RevealGroup } from "@/components/animations/RevealGroup";
 import { TextReveal } from "@/components/animations/TextReveal";
+import { ExploreWhatsAppLink } from "@/components/sections/ExploreWhatsAppLink";
 
 const categories = [
   {
@@ -11,16 +11,16 @@ const categories = [
     description: "Discover Nashik’s beautiful vineyards, renowned wineries and unique wine-tasting experiences.",
     image: "/images/experiences/vineyard-landscape.webp",
     imageAlt: "Vineyard rows stretching across the Nashik wine region",
-    href: "/wine-tours",
+    message: "Hi, I am interested in exploring Wine Tours in Nashik. Please share more details.",
     action: "Explore Wine Tours",
     icon: Grape,
   },
   {
     title: "Divine & Heritage Tourism",
     description: "Discover the spiritual and cultural side of Nashik. Explore sacred temples, Trimbakeshwar, Panchavati, Ramkund and the city's rich heritage.",
-    image: "/divine-tourisom.jpeg",
-    imageAlt: "Temple architecture in Nashik",
-    href: "/#contact",
+    image: "/nashik-wine-tours-sketch.png",
+    imageAlt: "Illustrated sketch of Nashik wine tours",
+    message: "Hi, I am interested in Nashik Darshan and Divine & Heritage Tourism. Please share more details.",
     action: "Explore Nashik Darshan",
     icon: Landmark,
   },
@@ -37,7 +37,7 @@ export function ExploreNashikSection() {
         </div>
         <RevealGroup className="wf-explore-grid-reveal" targets=".wf-explore-card" stagger={0.15} distance={24} scaleImages>
         <div className="wf-explore-grid">
-          {categories.map(({ title, description, image, imageAlt, href, action, icon: Icon }) => (
+          {categories.map(({ title, description, image, imageAlt, message, action, icon: Icon }) => (
             <article className="wf-explore-card" key={title}>
               <div className="wf-explore-image">
                 <Image src={image} alt={imageAlt} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 570px" />
@@ -46,9 +46,9 @@ export function ExploreNashikSection() {
               <div className="wf-explore-content">
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <Link className="wf-explore-cta" href={href}>
+                <ExploreWhatsAppLink className="wf-explore-cta" message={message}>
                   {action}<ArrowRight aria-hidden="true" />
-                </Link>
+                </ExploreWhatsAppLink>
               </div>
             </article>
           ))}

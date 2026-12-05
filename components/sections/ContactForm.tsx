@@ -1,13 +1,13 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useGSAP } from "@gsap/react";
-import { submitEnquiryAction } from "@/app/actions/enquiry";
 import { ENQUIRY_TOPICS } from "@/lib/wf-shared/constants";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useHydrated } from "@/lib/wf-shared/use-hydrated";
+import { whatsappNumber } from "@/lib/contact";
 
 import { isValidContactName, isValidEmail, isValidEnquiryMessage, isValidIndianMobile } from "@/lib/wf-shared/validation";
 
@@ -30,7 +30,6 @@ export function ContactForm({ showHeading = true, showWhatsApp = true }: { showH
   const params = useSearchParams();
   const product = (params.get("product") ?? "").slice(0, 120);
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, action, pending] = useActionState(submitEnquiryAction, {});
   const [errors, setErrors] = useState<FieldErrors>({});
   const ready = useHydrated();
 
@@ -55,10 +54,6 @@ export function ContactForm({ showHeading = true, showWhatsApp = true }: { showH
       intro.fromTo(parts, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07 }, "-=0.35");
     }
   }, { scope: formRef });
-
-  useEffect(() => {
-    if (state.ok) formRef.current?.reset();
-  }, [state]);
 
   function handleBlur(event: FocusEvent<HTMLFormElement>) {
     const field = event.target;
@@ -90,7 +85,16 @@ export function ContactForm({ showHeading = true, showWhatsApp = true }: { showH
       event.currentTarget.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
       return;
     }
-    startTransition(() => action(formData));
+    const details = [
+      `Name: ${String(formData.get("name") ?? "").trim()}`,
+      `Email: ${String(formData.get("email") ?? "").trim()}`,
+      `Phone Number: ${String(formData.get("phone") ?? "").trim()}`,
+      `Subject: ${String(formData.get("topic") ?? "").trim()}`,
+      ...(product ? [`Product: ${product}`] : []),
+      `Message: ${String(formData.get("message") ?? "").trim()}`,
+    ];
+    const message = `Contact Us enquiry\n\n${details.join("\n")}`;
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -180,13 +184,10 @@ export function ContactForm({ showHeading = true, showWhatsApp = true }: { showH
         {errors.message && <span id="contact-message-error" className="wf-contact-field-error">{errors.message}</span>}
       </label>
 
-      <div aria-live="polite">
-        {state.error && <p className="wf-contact-feedback wf-contact-feedback-error" role="alert">{state.error}</p>}
-        {state.ok && <p className="wf-contact-feedback">{state.message}</p>}
-      </div>
+      <div aria-live="polite" />
 
-      <button className="wf-contact-submit" type="submit" disabled={pending || !ready}>
-        {pending ? "Sending…" : "Submit"}
+      <button className="wf-contact-submit" type="submit" disabled={!ready}>
+        Submit
       </button>
       {showWhatsApp && <WhatsAppLink className="wf-contact-whatsapp" message={product ? `Hello Nashik Wine Tours, I would like to enquire about "${product}".` : undefined}>
         <WhatsAppIcon monochrome /> Prefer WhatsApp? Chat with us directly
