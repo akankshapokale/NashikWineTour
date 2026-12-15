@@ -11,7 +11,7 @@ export function HomeContactSection() {
           <RevealGroup className="wf-contact-heading-reveal" targets=".wf-home-contact-kicker, h2, p:last-child" stagger={0.12} distance={14}>
           <header className="wf-home-contact-heading">
             <p className="wf-home-contact-kicker">Get in touch</p>
-            <h2>Let&apos;s Talk Wine</h2>
+            <h2>The Answer is wine!<br />What was the question?</h2>
             <p>Have a question or looking for something special? We&apos;d love to hear from you.</p>
           </header>
           </RevealGroup>
